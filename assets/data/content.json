@@ -18,8 +18,7 @@
     "links": {
       "whatsapp": "https://wa.me/8801516573530",
       "linkedin": "https://www.linkedin.com/in/xplorekamrul/",
-      "github": "https://github.com/xplorekamrul",
-      "caseStudies": "https://github.com/xplorekamrul/case-studies"
+      "github": "https://github.com/xplorekamrul"
     },
     "githubUser": "xplorekamrul"
   },
@@ -75,7 +74,7 @@
       },
       {
         "id": "case",
-        "label": "Case study"
+        "label": "Case studies"
       },
       {
         "id": "services",
@@ -113,7 +112,7 @@
       },
       {
         "id": "case",
-        "label": "Case study"
+        "label": "Case studies"
       },
       {
         "id": "services",
@@ -144,7 +143,7 @@
     },
     "place": "Dhaka, Bangladesh",
     "lead": "I build the whole product, from the database to the last pixel.",
-    "leadNote": "Seven platforms in production. Now building at AdZoic.",
+    "leadNote": "Production systems across news, social, PR, education, HR, travel and commerce.",
     "buttons": [
       {
         "label": "See the work",
@@ -157,7 +156,7 @@
       },
       {
         "label": "Case studies",
-        "href": "https://github.com/xplorekamrul/case-studies"
+        "href": "#case"
       }
     ],
     "hint": "Move through the particles. Click for a shockwave. Type your own name and they spell it.",
@@ -439,89 +438,958 @@
       }
     ],
     "more": {
-      "text": "Architecture, conflicts and decisions behind 12 production systems are documented as engineering case studies.",
-      "link": "Read the case studies on GitHub",
-      "href": "https://github.com/xplorekamrul/case-studies"
+      "href": "#case",
+      "link": "Read the case studies below",
+      "text": "Twelve systems are documented in full below: the problem, what was built, the conflicts, and the decisions that resolved them."
     }
   },
   "caseStudy": {
-    "title": "Case study",
-    "project": "school",
-    "lede": "School Management Web App: everything a physical school runs on, moved into one platform.",
-    "facts": [
+    "title": "Case studies",
+    "lede": "Twelve systems, documented where you are reading them: the problem, what was built, the flow, the conflicts, and the decisions that resolved them.",
+    "image": "assets/images/case-study-flow.svg",
+    "imageAlt": "Animated diagram: problem, conflict, decision, system and outcome connected as one engineering flow",
+    "studies": [
       {
-        "label": "My role",
-        "text": "Full-stack, the full development cycle"
+        "id": "newspaper",
+        "name": "The Bangladesh Standard",
+        "kind": "AI newsroom platform",
+        "status": "Live · operated daily",
+        "url": "https://thebangladeshstandard.com/",
+        "hue": 210,
+        "initials": "BS",
+        "tagline": "Bilingual publishing, verification and distribution operated as one system.",
+        "problem": "A Bangla and English newsroom publishing every hour cannot run on manual CMS work. Drafting, image relevance, SEO, homepage featuring and Facebook distribution are sequential bottlenecks, and every shortcut costs accuracy or leaves a category or district stale.",
+        "built": [
+          {
+            "title": "Editorial core",
+            "text": "One article record with per-language headline, body, alt text and SEO fields, a 117-category tree, tags, authors, draft autosave, review queue and publish-time control."
+          },
+          {
+            "title": "AI newsroom",
+            "text": "OpenAI, Anthropic and Gemini behind one worker queue, with image generation and an SEO checklist inside the editor."
+          },
+          {
+            "title": "Quality gates",
+            "text": "Verification, image relevance and completeness are publish gates, not advisory warnings. Automation may draft fast; it may not publish unchecked."
+          },
+          {
+            "title": "Distribution",
+            "text": "Homepage Featured rotation, Facebook photo cards with first-comment links, polls, and a tracked 64-district coverage rotation."
+          }
+        ],
+        "flow": [
+          "Signal",
+          "Verify",
+          "Draft BN+EN",
+          "Gate checks",
+          "Publish + distribute"
+        ],
+        "conflicts": [
+          {
+            "title": "Speed vs accuracy",
+            "text": "Drafting is automated and prolific; permission to publish is gated separately, so the clock never overrides verification."
+          },
+          {
+            "title": "Bangla vs English drift",
+            "text": "Both languages are field sets on one story record, so a correction is made once and neither edition becomes a stale copy."
+          },
+          {
+            "title": "Coverage vs memory",
+            "text": "Categories and 64 districts are rotations the system tracks, not whatever the editor remembered today."
+          }
+        ],
+        "arch": [
+          {
+            "name": "Next.js + TypeScript",
+            "text": "Pages, server logic and admin in one codebase."
+          },
+          {
+            "name": "PostgreSQL + Drizzle",
+            "text": "Articles, taxonomy, authors and placements."
+          },
+          {
+            "name": "Redis worker queue",
+            "text": "AI generation as queued jobs with status and retry, never a blocking editor call."
+          },
+          {
+            "name": "SeaweedFS (S3)",
+            "text": "Media storage separated from the app."
+          },
+          {
+            "name": "Auth.js + WebAuthn",
+            "text": "Role-based admin with passkey-capable sign-in."
+          },
+          {
+            "name": "Coolify",
+            "text": "Self-hosted containers for app, worker and data services."
+          }
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "PostgreSQL",
+          "Redis",
+          "AI providers",
+          "Coolify"
+        ],
+        "outcome": "An operating system for a small newsroom: intake, drafting, checking, publishing, featuring and social distribution are stages of one pipeline, each with a defined owner and failure behaviour."
       },
       {
-        "label": "Live at",
-        "text": "birbd.org",
-        "href": "https://birbd.org/"
+        "id": "socialbridge",
+        "name": "SocialBridge",
+        "kind": "Social media management",
+        "status": "Live",
+        "url": "https://social.thebangladeshstandard.com",
+        "hue": 190,
+        "initials": "SB",
+        "tagline": "Scheduler, unified inbox and CRM across nine networks, in one calm workspace.",
+        "problem": "Creators and small teams publish the same campaign through nine different apps, answer messages in five inboxes, and lose the customer history between them. One network failing should never block the rest, and no AI vendor should be a single point of failure.",
+        "built": [
+          {
+            "title": "Publishing",
+            "text": "Content calendar and a multi-platform composer: one post tailored per network in caption, media and format, each account publishing separately."
+          },
+          {
+            "title": "Unified inbox",
+            "text": "WhatsApp, Messenger, Instagram Direct and X in one shared list with assignments, internal notes and comment management."
+          },
+          {
+            "title": "CRM and automation",
+            "text": "A profile per customer with tags, notes and full conversation history, plus rules that assign, tag, reply or notify."
+          },
+          {
+            "title": "Team and API",
+            "text": "Seven roles from owner to viewer with server-checked permissions, analytics, media library, REST API and webhooks."
+          }
+        ],
+        "flow": [
+          "Compose",
+          "Tailor per network",
+          "Schedule",
+          "Publish separately",
+          "Measure"
+        ],
+        "conflicts": [
+          {
+            "title": "One post vs nine formats",
+            "text": "A shared draft with per-network overrides, so the campaign stays one idea without forcing one caption onto every platform."
+          },
+          {
+            "title": "Provider lock-in",
+            "text": "OpenAI, Gemini and Anthropic sit behind one internal interface; review and scheduling behave identically whichever model answered."
+          },
+          {
+            "title": "Token security vs convenience",
+            "text": "Encrypted provider tokens, optional required 2FA per role, and an audit log, so team access never means shared passwords."
+          }
+        ],
+        "arch": [
+          {
+            "name": "TypeScript monorepo",
+            "text": "Shared packages for database, UI and types."
+          },
+          {
+            "name": "Provider boundary",
+            "text": "All AI-vendor specifics isolated behind one interface."
+          },
+          {
+            "name": "Queue + webhooks",
+            "text": "Publishing and inbound events processed asynchronously per account."
+          },
+          {
+            "name": "AES-256-GCM",
+            "text": "Social tokens encrypted at rest."
+          },
+          {
+            "name": "Role engine",
+            "text": "Seven roles checked on the server, not hidden in the UI."
+          }
+        ],
+        "stack": [
+          "TypeScript",
+          "Monorepo",
+          "PostgreSQL",
+          "REST API",
+          "Webhooks",
+          "AI providers"
+        ],
+        "outcome": "Facebook, Instagram and WhatsApp fully supported, six more networks in beta, with a free plan live: one workspace replaces the app-switching."
       },
       {
-        "label": "Hosting",
-        "text": "Self-hosted on Coolify"
+        "id": "miko",
+        "name": "Miko",
+        "kind": "Personal AI assistant",
+        "status": "Private · active development",
+        "url": "",
+        "hue": 260,
+        "initials": "Mi",
+        "tagline": "One memory and tool core across web, Telegram, Chrome and desktop, with your own provider.",
+        "problem": "An assistant locked to one surface is absent where the user actually is, and an assistant locked to one model vendor makes pricing, limits and quality someone else’s decision. Per-surface memory makes it a stranger on every new client.",
+        "built": [
+          {
+            "title": "Shared core",
+            "text": "Memory, tools and conversation state live in one core; every client is a thin transport onto it."
+          },
+          {
+            "title": "Four surfaces",
+            "text": "Web app, Telegram bot, Chrome extension and desktop client share the same assistant."
+          },
+          {
+            "title": "Bring your own provider",
+            "text": "Users supply their own model keys with per-user routing, so cost and capability stay their choice."
+          },
+          {
+            "title": "Multi-user by design",
+            "text": "Accounts, isolation and per-user configuration from the start, with unit and end-to-end tests across core and clients."
+          }
+        ],
+        "flow": [
+          "Ask anywhere",
+          "Shared memory",
+          "Tool call",
+          "Provider routing",
+          "Answer in place"
+        ],
+        "conflicts": [
+          {
+            "title": "Surface vs consistency",
+            "text": "Reasoning, memory and tools are implemented once in the core; clients only render and transport, so behaviour cannot drift per surface."
+          },
+          {
+            "title": "Vendor vs choice",
+            "text": "The model is a routed dependency, not the product. A provider outage or price change is a settings change, not a rewrite."
+          },
+          {
+            "title": "Power users vs cost",
+            "text": "Bring-your-own keys mean heavy users fund their own inference instead of being throttled as a cost problem."
+          }
+        ],
+        "arch": [
+          {
+            "name": "TypeScript monorepo",
+            "text": "Core, clients and shared types in one repo."
+          },
+          {
+            "name": "Tool layer",
+            "text": "Capabilities exposed to the model through one registry."
+          },
+          {
+            "name": "Memory store",
+            "text": "Preferences and history shared across surfaces."
+          },
+          {
+            "name": "Provider router",
+            "text": "Per-user keys and model selection."
+          },
+          {
+            "name": "Tests + E2E",
+            "text": "Core behaviour verified independently of any client."
+          }
+        ],
+        "stack": [
+          "TypeScript",
+          "Monorepo",
+          "Telegram",
+          "Chrome extension",
+          "BYO AI provider"
+        ],
+        "outcome": "The assistant is present in chat, browser and desktop with one memory, and no single vendor can take it away."
+      },
+      {
+        "id": "micro-pr",
+        "name": "MyMiko PR",
+        "kind": "PR operations platform",
+        "status": "Live",
+        "url": "https://pr.thebangladeshstandard.com/",
+        "hue": 280,
+        "initials": "PR",
+        "tagline": "Manage every story, measure every impact: fifteen modules from brief to final report.",
+        "problem": "PR work in Bangladesh is scattered across spreadsheets, chat threads and phone calls: coverage in one place, journalist contacts in another, approvals lost in messages, bookings negotiated ad hoc, and no single record of what was placed, who approved it, what it cost and what impact it had.",
+        "built": [
+          {
+            "title": "Monitor and listen",
+            "text": "Media monitoring across online, print, TV, radio and social with sentiment and reach, plus social listening and competitive intelligence."
+          },
+          {
+            "title": "Campaigns and distribution",
+            "text": "Briefs, budgets, deliverables and client approvals, then press releases through write, review, approve and targeted send with per-recipient status."
+          },
+          {
+            "title": "Relationships",
+            "text": "Journalist profiles with beats and interaction history, a media-relations CRM pitch pipeline, and an influencer collaboration pipeline."
+          },
+          {
+            "title": "Marketplace and crisis",
+            "text": "Book sponsored articles and placements directly with publishers, run a public newsroom, and handle incidents with severity, timelines and holding statements."
+          }
+        ],
+        "flow": [
+          "Brief",
+          "Approve",
+          "Distribute",
+          "Monitor coverage",
+          "Report impact"
+        ],
+        "conflicts": [
+          {
+            "title": "Three audiences, one record",
+            "text": "Agency, client and publisher workspaces are strictly separated views over one workflow, so approvals and exports are role-gated."
+          },
+          {
+            "title": "AI help vs client trust",
+            "text": "AI drafting uses the client’s own provider key, and nothing sends without the human approval step in the pipeline."
+          },
+          {
+            "title": "Coverage vs impact",
+            "text": "Analytics tie coverage trends, sentiment and share of voice back to the campaign, exportable to CSV and PDF."
+          }
+        ],
+        "arch": [
+          {
+            "name": "TypeScript platform",
+            "text": "Fifteen modules over one data model."
+          },
+          {
+            "name": "Workspace separation",
+            "text": "Agency, client portal and publisher portal with strict boundaries."
+          },
+          {
+            "name": "Approval engine",
+            "text": "Role-gated approve and export actions."
+          },
+          {
+            "name": "BYO AI key",
+            "text": "Drafting and summaries without surrendering client data to a shared key."
+          }
+        ],
+        "stack": [
+          "TypeScript",
+          "Next.js",
+          "PostgreSQL",
+          "AI intelligence",
+          "Analytics"
+        ],
+        "outcome": "One workflow answers what was placed, who approved it, what it cost and what it achieved, instead of five tools answering none of it."
+      },
+      {
+        "id": "turf",
+        "name": "Matuail Elite Sports",
+        "kind": "Turf booking platform",
+        "status": "Live",
+        "url": "https://matuailsports.com/",
+        "hue": 140,
+        "initials": "ME",
+        "tagline": "Slot booking with manual-payment verification, waitlists and auditable cash closing.",
+        "problem": "Local turf booking runs on phone calls and manual mobile payments. The daily failures are double-bookings, unverified bKash, Nagad or Rocket transfers, and end-of-day cash disputes nobody can reconstruct.",
+        "built": [
+          {
+            "title": "Live venue",
+            "text": "A 9,000 sq ft floodlit turf with 90-minute slots priced by day and time band, facilities, and Bangla SEO guides built in."
+          },
+          {
+            "title": "Conflict-safe holds",
+            "text": "A 15-minute hold while the player pays, then automatic release, so two teams never own the same slot."
+          },
+          {
+            "title": "Payment verification",
+            "text": "25% advance by mobile payment with transaction ID and receipt photo, verified before confirmation, receipt by email."
+          },
+          {
+            "title": "Waitlist and weather",
+            "text": "Email the moment a booked slot frees up, and a rain policy of full refund or free reschedule."
+          }
+        ],
+        "flow": [
+          "Pick slot",
+          "15-min hold",
+          "Pay advance",
+          "Verify TrxID",
+          "Confirmed"
+        ],
+        "conflicts": [
+          {
+            "title": "Speed vs double-booking",
+            "text": "The hold is a database-level claim with expiry, not a note in a chat thread."
+          },
+          {
+            "title": "Manual payment vs trust",
+            "text": "A slot is only confirmed when its payment is verified against transaction ID and receipt, typically within 30 minutes."
+          },
+          {
+            "title": "Cash vs audit",
+            "text": "Every money movement is recorded so closing reconciles against bookings, not memory."
+          }
+        ],
+        "arch": [
+          {
+            "name": "Next.js + TypeScript",
+            "text": "Storefront, booking flow and admin."
+          },
+          {
+            "name": "Redis + BullMQ",
+            "text": "Hold expiry, waitlist and notification jobs."
+          },
+          {
+            "name": "Payment records",
+            "text": "Advance, balance, refund and reschedule as traceable states."
+          },
+          {
+            "name": "Tests",
+            "text": "Booking and payment rules covered before new features land."
+          }
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Redis",
+          "BullMQ",
+          "Mobile payments"
+        ],
+        "outcome": "Players book without phone calls, owners confirm only verified payments, and the day closes with numbers that agree. More features are in progress."
+      },
+      {
+        "id": "hr",
+        "name": "HRplus — Musea Foods",
+        "kind": "Enterprise HRIS",
+        "status": "Live · login-walled",
+        "url": "https://hris.museafoods.com/",
+        "hue": 268,
+        "initials": "HR",
+        "tagline": "Hardware punches, shifts and page-wise permissions that must agree.",
+        "problem": "Factory and office HR runs on device punches, rotating shifts and timezone-sensitive calculations. When attendance, leave and payroll-facing reports disagree, HR loses trust and returns to spreadsheets, creating two sources of truth.",
+        "built": [
+          {
+            "title": "Attendance from hardware",
+            "text": "Punches ingested from devices as immutable records; corrections are layered, never quiet edits to raw data."
+          },
+          {
+            "title": "Shifts and leave",
+            "text": "Rotating shifts, grace rules, leave and show-cause notices modelled as explicit business rules."
+          },
+          {
+            "title": "Page-wise permissions",
+            "text": "Access decided per page and capability on the server, because a manager title means different access for different teams."
+          },
+          {
+            "title": "Reporting",
+            "text": "Analytics dashboard with PDF and Excel exports generated from the same data HR sees on screen."
+          }
+        ],
+        "flow": [
+          "Device punch",
+          "Shift rules",
+          "Attendance",
+          "Leave + notices",
+          "Reports"
+        ],
+        "conflicts": [
+          {
+            "title": "Edited punches vs audit",
+            "text": "Raw punches stay immutable, so every later number can be explained."
+          },
+          {
+            "title": "Server time vs shift time",
+            "text": "Calculations use the shift’s local context and grace rules, so a punch is late only when the rule says so."
+          },
+          {
+            "title": "Fast cache vs fresh truth",
+            "text": "Revalidation keeps dashboards quick without serving a report that disagrees with today’s roster."
+          }
+        ],
+        "arch": [
+          {
+            "name": "Next.js + TypeScript",
+            "text": "App, server actions and admin."
+          },
+          {
+            "name": "Prisma + MySQL",
+            "text": "Employees, punches, shifts and leave."
+          },
+          {
+            "name": "NextAuth",
+            "text": "Sign-in with role and page permissions."
+          },
+          {
+            "name": "jsPDF + Excel export",
+            "text": "Reports HR can file and share."
+          }
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Prisma",
+          "MySQL",
+          "NextAuth"
+        ],
+        "outcome": "Attendance, leave and reports agree because they derive from the same punches and rules, so the spreadsheet can retire."
+      },
+      {
+        "id": "eduplus",
+        "name": "EduPlus",
+        "kind": "Education operations",
+        "status": "Private",
+        "url": "",
+        "hue": 200,
+        "initials": "EP",
+        "tagline": "Location-aware records, QR identification and documents from one guided flow.",
+        "problem": "Education operations mix location data, identity checks and document output. A generic dashboard leaves staff to interpret tables, search long lists at the point of work, and hand-make documents that drift from the data.",
+        "built": [
+          {
+            "title": "Map-first records",
+            "text": "Operational records tied to place, shown on Leaflet maps so spatial patterns are visible, not hidden in rows."
+          },
+          {
+            "title": "QR identification",
+            "text": "Scan flows for fast check-in and record lookup where the work happens."
+          },
+          {
+            "title": "Guided workflows",
+            "text": "Step-wise flows with sensible defaults; complexity belongs in the system, not on the screen."
+          },
+          {
+            "title": "Document output",
+            "text": "PDF and spreadsheet artefacts generated from the same data staff saw, plus drag-and-drop ordering that persists."
+          }
+        ],
+        "flow": [
+          "Open record",
+          "Locate on map",
+          "Scan QR",
+          "Complete flow",
+          "Export document"
+        ],
+        "conflicts": [
+          {
+            "title": "Table vs place",
+            "text": "Map and list are two views of one relational core, never two datasets to reconcile."
+          },
+          {
+            "title": "Screen vs deliverable",
+            "text": "Work finishes as a printable, fileable document generated at that moment from live data."
+          },
+          {
+            "title": "Flexibility vs order",
+            "text": "Drag-and-drop organisation is stored state, so the order staff set survives reloads and handovers."
+          }
+        ],
+        "arch": [
+          {
+            "name": "Next.js + TypeScript",
+            "text": "Guided flows and admin."
+          },
+          {
+            "name": "Prisma + MariaDB",
+            "text": "One relational core for records and documents."
+          },
+          {
+            "name": "Leaflet",
+            "text": "Location views over operational data."
+          },
+          {
+            "name": "QR + PDF/XLSX",
+            "text": "Identification and export at the point of work."
+          }
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Prisma",
+          "MariaDB",
+          "Leaflet"
+        ],
+        "outcome": "Staff follow a guided flow and end with an artefact they can print or file, generated from the data they just verified."
+      },
+      {
+        "id": "orrery",
+        "name": "Orrery Timepieces",
+        "kind": "Luxury watch commerce",
+        "status": "Live demo",
+        "url": "https://orrery.thebangladeshstandard.com/",
+        "hue": 45,
+        "initials": "OT",
+        "tagline": "A luxury storefront with CMS-grade content and SEO-first catalogue pages.",
+        "problem": "Watch sellers need a storefront that feels luxury and loads fast, with catalogue content they can edit themselves, without enterprise commerce cost. Free-form editing destroys design within months, and heavy media makes luxury feel cheap.",
+        "built": [
+          {
+            "title": "Catalogue as content",
+            "text": "Collections, models and stories edited like a CMS through structured Lexical content, not pasted HTML."
+          },
+          {
+            "title": "SEO-first pages",
+            "text": "Product and category pages built for search arrival, not app-shell afterthoughts."
+          },
+          {
+            "title": "Media pipeline",
+            "text": "Rich imagery on S3 with Redis caching, keeping pages fast while detail stays visible."
+          },
+          {
+            "title": "Retailer operations",
+            "text": "Enquiries, orders and catalogue exports as first-class admin outputs."
+          }
+        ],
+        "flow": [
+          "Discover",
+          "Collection",
+          "Product story",
+          "Enquire / order",
+          "Retailer follow-up"
+        ],
+        "conflicts": [
+          {
+            "title": "Luxury feel vs page speed",
+            "text": "Sized, cached media and lean pages, because neither quality can be traded for the other."
+          },
+          {
+            "title": "Editable vs breakable",
+            "text": "Structured content blocks make breaking layout, typography or SEO difficult by design."
+          },
+          {
+            "title": "Curated vs enterprise",
+            "text": "Only the commerce a watch retailer needs, without platform cost and complexity."
+          }
+        ],
+        "arch": [
+          {
+            "name": "Next.js + TypeScript",
+            "text": "Storefront and admin."
+          },
+          {
+            "name": "Prisma + MariaDB",
+            "text": "Catalogue, orders and enquiries."
+          },
+          {
+            "name": "Lexical",
+            "text": "Structured rich-text editing."
+          },
+          {
+            "name": "Redis + S3",
+            "text": "Cache and media delivery."
+          }
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Prisma",
+          "Redis",
+          "S3",
+          "Lexical"
+        ],
+        "outcome": "A demo retailers can judge as customers would: fast, editorial, and editable without a developer in the loop."
+      },
+      {
+        "id": "obokash",
+        "name": "Obokash",
+        "kind": "Travel agency platform",
+        "status": "Live",
+        "url": "https://work.obokash.com/",
+        "hue": 300,
+        "initials": "OB",
+        "tagline": "Hajj, Umrah, tours and multi-country visas, with rules as data, not code.",
+        "problem": "Travel packages differ by journey, country, season and visa rule. Hand-built pages make every season a rewrite, copy-pasted pages drift, and one generic contact form asks the wrong questions for most enquiries.",
+        "built": [
+          {
+            "title": "Packages as data",
+            "text": "Tours, visas, Hajj packages, flights and hotels modelled so a new season is a content change, not a deploy."
+          },
+          {
+            "title": "Section-based pages",
+            "text": "Pages composed from editable sections the business controls, in the order each journey needs."
+          },
+          {
+            "title": "Forms that fit",
+            "text": "Enquiry forms shaped by the package or visa service, validated at the boundary with Zod."
+          },
+          {
+            "title": "Agency operations",
+            "text": "Blog comments with replies, IP blocking, role-based access, and admin and user emails sent together."
+          }
+        ],
+        "flow": [
+          "Choose journey",
+          "Country rules",
+          "Tailored form",
+          "Enquiry",
+          "Agency follow-up"
+        ],
+        "conflicts": [
+          {
+            "title": "Variation vs one schema",
+            "text": "Country, season and visa differences are data the business edits; the shell stays one system."
+          },
+          {
+            "title": "Reuse vs drift",
+            "text": "Shared sections mean a fix lands everywhere at once instead of on whichever copy was remembered."
+          },
+          {
+            "title": "Open forms vs abuse",
+            "text": "Validation, IP blocking and role checks keep enquiries useful without closing the door to travellers."
+          }
+        ],
+        "arch": [
+          {
+            "name": "Next.js + TypeScript",
+            "text": "Public site and admin."
+          },
+          {
+            "name": "Prisma + MySQL",
+            "text": "Packages, sections, forms and enquiries."
+          },
+          {
+            "name": "Zod boundary",
+            "text": "Every form and rule validated where it enters."
+          },
+          {
+            "name": "NextAuth",
+            "text": "Staff roles and access."
+          }
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Prisma",
+          "MySQL",
+          "Zod"
+        ],
+        "outcome": "A new country rule or season package is edited by the business the same day, with no code change and no page drift."
+      },
+      {
+        "id": "school",
+        "name": "School Management",
+        "kind": "Education platform",
+        "status": "Built · not live yet",
+        "url": "",
+        "hue": 232,
+        "initials": "SM",
+        "tagline": "Live classes, AI assistance, messaging and payments in one school system.",
+        "problem": "Schools moving online stitch together video, chat, payments and timetables from separate tools. Identity repeats in every tool, schedule changes never reach the room, and nobody can see presence, payment and class state together.",
+        "built": [
+          {
+            "title": "Daily school loop",
+            "text": "Classes, subjects, schedules, attendance, exams, quizzes, progress reports and automatic class promotion."
+          },
+          {
+            "title": "Virtual classroom",
+            "text": "Live audio and video through LiveKit, with built-in messaging and calling over Socket.IO."
+          },
+          {
+            "title": "AI assistance",
+            "text": "Genkit-powered help kept off the critical path, so an AI outage is never a cancelled class."
+          },
+          {
+            "title": "Roles and payments",
+            "text": "Student, parent, teacher and admin accounts with payments integrated into enrolment state."
+          }
+        ],
+        "flow": [
+          "Timetable",
+          "Live class",
+          "Attendance",
+          "Assessment",
+          "Payment + report"
+        ],
+        "conflicts": [
+          {
+            "title": "Build video vs build school",
+            "text": "Realtime media is rented from LiveKit; the domain that differentiates, classes and payments, is owned."
+          },
+          {
+            "title": "AI feature vs reliability",
+            "text": "Assistance degrades gracefully; the schedule-to-class loop never depends on it."
+          },
+          {
+            "title": "Everything vs the daily loop",
+            "text": "The loop that must work every day shipped first, ahead of breadth."
+          }
+        ],
+        "arch": [
+          {
+            "name": "Next.js + TypeScript",
+            "text": "App and server logic."
+          },
+          {
+            "name": "Prisma + PostgreSQL",
+            "text": "Classes, enrolments, exams and payments."
+          },
+          {
+            "name": "LiveKit",
+            "text": "Live class media without WebRTC infrastructure."
+          },
+          {
+            "name": "Socket.IO",
+            "text": "Messaging and presence."
+          },
+          {
+            "name": "Genkit",
+            "text": "AI assistance behind a boundary."
+          }
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "LiveKit",
+          "Socket.IO",
+          "Genkit",
+          "Prisma"
+        ],
+        "outcome": "One identity, one timetable and one payment state for the whole school day, instead of integration cost paid daily."
+      },
+      {
+        "id": "courier",
+        "name": "CourierPro",
+        "kind": "Real-time logistics",
+        "status": "Live demo",
+        "url": "https://courier-pro-self.vercel.app/",
+        "hue": 12,
+        "initials": "CP",
+        "tagline": "GPS tracking, QR handoffs and three role dashboards reading one truth.",
+        "problem": "Courier operations fail on stale status: customers call, agents guess, admins reconcile at night. Socket-only state evaporates on disconnect, and status typed in later is status invented later.",
+        "built": [
+          {
+            "title": "Live tracking",
+            "text": "Parcel position and ETA on Google Maps with route awareness for dispatch."
+          },
+          {
+            "title": "QR handoffs",
+            "text": "Every handoff scanned where it happens, so custody is recorded, not remembered."
+          },
+          {
+            "title": "Three dashboards",
+            "text": "Customer, delivery agent and operations admin views over the same parcel event model."
+          },
+          {
+            "title": "Documents",
+            "text": "Invoices exported to PDF and CSV from operational data."
+          }
+        ],
+        "flow": [
+          "Book parcel",
+          "QR pickup",
+          "Live GPS",
+          "QR delivery",
+          "Invoice"
+        ],
+        "conflicts": [
+          {
+            "title": "Realtime vs phantom status",
+            "text": "Events persist in the database first and broadcast second; sockets notify, they are never the record."
+          },
+          {
+            "title": "Speed vs capture",
+            "text": "Scanning is faster than typing, so the accurate path is also the easy path for agents."
+          },
+          {
+            "title": "Per-role views vs one truth",
+            "text": "Dashboards differ in presentation, never in the underlying event model."
+          }
+        ],
+        "arch": [
+          {
+            "name": "Next.js + TypeScript",
+            "text": "Portals and API."
+          },
+          {
+            "name": "Socket.IO",
+            "text": "Realtime notifications over persisted events."
+          },
+          {
+            "name": "Google Maps",
+            "text": "Tracking, ETA and dispatch view."
+          },
+          {
+            "name": "MongoDB",
+            "text": "Parcel and event records."
+          },
+          {
+            "name": "Zod",
+            "text": "Boundary validation for status changes."
+          }
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Socket.IO",
+          "Google Maps",
+          "MongoDB"
+        ],
+        "outcome": "Nobody has to guess where a parcel is, and a dropped connection loses a notification, never the record."
+      },
+      {
+        "id": "ighotok",
+        "name": "Ighotok",
+        "kind": "Matrimonial platform",
+        "status": "Live",
+        "url": "https://www.ighotok.com",
+        "hue": 150,
+        "initials": "iG",
+        "tagline": "Rich search and matching with field-level privacy enforced in the query layer.",
+        "problem": "Matrimonial search is deeply personal: members want detailed filters and a meaningful matching percentage, and equally detailed control over who sees what. Hiding fields in the UI leaks them through APIs and page payloads.",
+        "built": [
+          {
+            "title": "Customisable search",
+            "text": "Detailed filters over profiles and preferences, with favourites and proposals sent and received."
+          },
+          {
+            "title": "Matching",
+            "text": "A match percentage per profile computed from stated preferences, so discovery is ranked, not random."
+          },
+          {
+            "title": "Field-level privacy",
+            "text": "Members control visibility field by field; contact details reveal only when the member allows it."
+          },
+          {
+            "title": "Full-cycle build",
+            "text": "Database, frontend, backend, auth and deployment handled end to end, including admin features."
+          }
+        ],
+        "flow": [
+          "Create profile",
+          "Set visibility",
+          "Search + match",
+          "Proposal",
+          "Reveal on consent"
+        ],
+        "conflicts": [
+          {
+            "title": "Discovery vs restraint",
+            "text": "Useful matching needs detailed data; trust needs that data fenced. Both are query-layer rules, not settings-page promises."
+          },
+          {
+            "title": "UI hiding vs real privacy",
+            "text": "Hidden fields never reach the client at all, so no payload or API response can leak them."
+          },
+          {
+            "title": "Score vs trust",
+            "text": "Matching inputs are the member’s own preferences, visible and editable, not an unexplained black box."
+          }
+        ],
+        "arch": [
+          {
+            "name": "Next.js + TypeScript",
+            "text": "Member experience and admin."
+          },
+          {
+            "name": "Prisma + PostgreSQL",
+            "text": "Profiles, preferences and proposals."
+          },
+          {
+            "name": "Supabase",
+            "text": "Auth and data services."
+          },
+          {
+            "name": "Visibility engine",
+            "text": "Field rules applied server-side on every read."
+          }
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Prisma",
+          "PostgreSQL",
+          "Supabase"
+        ],
+        "outcome": "Members can be found without being exposed: detailed discovery, with privacy that holds below the interface."
       }
-    ],
-    "groupsTitle": "What is inside",
-    "groups": [
-      {
-        "title": "Teaching",
-        "text": "Classes, subjects, schedules and a virtual classroom."
-      },
-      {
-        "title": "Assessment",
-        "text": "Exams, quizzes, progress reports and automatic class promotion."
-      },
-      {
-        "title": "Communication",
-        "text": "Built-in messaging and calling, a chatbot and a text editor."
-      },
-      {
-        "title": "Operations",
-        "text": "Attendance, payments, and separate accounts for students, parents, teachers and admins."
-      }
-    ],
-    "archTitle": "How it fits together",
-    "arch": [
-      {
-        "name": "Next.js + TypeScript",
-        "text": "The app itself: the pages, the server logic and the REST API, in one codebase."
-      },
-      {
-        "name": "PostgreSQL + Prisma",
-        "text": "The school's data: classes, schedules, exams, attendance and payments."
-      },
-      {
-        "name": "Clerk",
-        "text": "Sign-in, and the four kinds of account: student, parent, teacher and admin."
-      },
-      {
-        "name": "Socket server",
-        "text": "Real-time messaging between accounts."
-      },
-      {
-        "name": "LiveKit",
-        "text": "Live audio and video for the virtual classroom and for calls."
-      },
-      {
-        "name": "Nodemailer",
-        "text": "Email notifications."
-      },
-      {
-        "name": "Coolify",
-        "text": "Self-hosting for both the app and its database."
-      }
-    ],
-    "hardTitle": "The hard parts",
-    "hard": [
-      "Building messaging, the text editor, quiz management and the chatbot in-house.",
-      "Integrating payments.",
-      "Shaping an architecture that holds all of it together.",
-      "Self-hosting the app and the database on Coolify."
-    ],
-    "liveButton": "Open birbd.org",
-    "listButton": "See it in the work list"
+    ]
   },
   "services": {
     "title": "Services",

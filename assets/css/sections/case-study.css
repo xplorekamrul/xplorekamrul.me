@@ -1,23 +1,134 @@
-/* Case study */
+/* Case studies: twelve detailed studies read inside the portfolio.
+   A tab list picks the system; the panel carries problem, build, flow,
+   conflicts, architecture and outcome. */
 
-/* Case study */
-.case__meta {
+.case__wrap {
+  max-width: 62rem;
+}
+
+.case__hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.case__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: 1.6rem;
+}
+
+.case__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.5rem;
+  padding: .4rem .95rem .4rem .45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color .25s, color .25s, border-color .25s, transform .25s;
+}
+
+.case__tab span {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  font-size: .68rem;
+  font-weight: 800;
+  color: #fff;
+  background: hsl(var(--hue, 38) 88% 42%);
+}
+
+.case__tab:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+}
+
+.case__tab.is-on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.case__panel {
+  margin-top: 2rem;
+  padding-top: 1.6rem;
   border-top: 1px solid var(--line);
 }
 
-.case__meta dt {
+.js .case__panel {
+  display: none;
+}
+
+.js .case__panel.is-on {
+  display: block;
+  animation: case-in .55s var(--expo);
+}
+
+@keyframes case-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.case__head {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.case__badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, hsl(var(--hue, 38) 88% 45%), hsl(calc(var(--hue, 38) + 70) 88% 40%));
+}
+
+.case__kind {
   font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
-.case__meta dd {
-  margin-top: .25rem;
-  font-weight: 600;
+.case__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+
+.case__tag {
+  margin-top: .35rem;
+  font-size: var(--fs-md);
+  color: var(--muted);
+}
+
+.case__problem,
+.case__outcome {
+  max-width: 46rem;
+  font-size: var(--fs-md);
+  line-height: 1.55;
 }
 
 .groups {
@@ -26,13 +137,32 @@
   gap: 1.1rem 2rem;
 }
 
-.groups h4 {
+.groups h5 {
   font-weight: 700;
 }
 
 .groups p {
   margin-top: .15rem;
   font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.case__flowSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case__flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .6rem;
+  margin-top: .2rem;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: var(--fs-xs);
+  font-weight: 700;
   color: var(--muted);
 }
 
@@ -97,7 +227,7 @@
 
 .js .arch__note {
   display: block;
-  min-height: 4.2em;
+  min-height: 3.4em;
   margin-top: .9rem;
   padding: .9rem 1rem;
   border-left: 3px solid var(--accent);
@@ -129,6 +259,19 @@
 .case__links {
   display: flex;
   flex-wrap: wrap;
-  gap: .6rem;
+  align-items: center;
+  gap: .6rem 1.2rem;
   margin-top: 1.8rem;
+}
+
+@media (max-width: 640px) {
+  .groups { grid-template-columns: 1fr; }
+  .case__head { align-items: flex-start; }
+  .case__badge { width: 3.2rem; height: 3.2rem; font-size: 1.05rem; }
+  .case__flow { font-size: .68rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .case__panel.is-on { animation: none; }
+  .case__tab { transition: none; }
 }

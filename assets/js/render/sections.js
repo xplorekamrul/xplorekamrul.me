@@ -102,48 +102,83 @@ export const work = ({ work: w }) => `
   <ol class="work__list plate" id="workList">
     ${list(w.projects, project)}
   </ol>
-  <p class="work__more plate">${w.more.text} ${extLink(w.more.href, w.more.link)}</p>
+  <p class="work__more plate">${w.more.text} ${w.more.href.startsWith('#') ? `<a href="${attr(w.more.href)}">${w.more.link}</a>` : extLink(w.more.href, w.more.link)}</p>
   ${bug(3)}
 </section>`;
 
-/* ---------------------------------------------------------- 3 Case study */
-export const caseStudy = content => {
-  const c = content.caseStudy;
-  const { project: p, n } = projectRef(content, c.project);
-  return `
-<section class="sec case" id="case" data-chapter="3" aria-labelledby="case-h">
-  <div class="col col--r">
-    <h2 class="sec__title sec__title--sm split" id="case-h">${c.title}</h2>
-    <div class="plate">
-      <p class="lede">${c.lede}</p>
-      <dl class="case__meta">
-        ${list(c.facts, f => `<div><dt>${f.label}</dt><dd>${f.href ? extLink(f.href, f.text) : f.text}</dd></div>`)}
-      </dl>
+/* -------------------------------------------------------- 3 Case studies */
+/* Detailed case studies live inside the portfolio: pick a system from the
+   tab list and read the whole study here. No redirect to read them. */
+const flowSvg = study => `
+<svg class="case__flowSvg" viewBox="0 0 800 74" role="img" aria-label="Flow: ${attr(study.flow.join(', then '))}">
+  <defs><linearGradient id="flow-${attr(study.id)}" x1="0" x2="1">
+    <stop offset="0" stop-color="hsl(${study.hue} 88% 45%)"/><stop offset="1" stop-color="hsl(${(study.hue + 70) % 360} 88% 45%)"/>
+  </linearGradient></defs>
+  <path d="M60 37 H740" fill="none" stroke="url(#flow-${attr(study.id)})" stroke-width="3" stroke-dasharray="10 9">
+    <animate attributeName="stroke-dashoffset" from="190" to="0" dur="3.2s" repeatCount="indefinite"/>
+  </path>
+  ${list(study.flow, (step, i) => {
+    const x = 60 + i * (680 / Math.max(study.flow.length - 1, 1));
+    return `<g><circle cx="${x}" cy="37" r="17" fill="hsl(${study.hue} 88% 45%)"><animate attributeName="r" values="15;19;15" dur="2.4s" begin="${i * .35}s" repeatCount="indefinite"/></circle><text x="${x}" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${i + 1}</text></g>`;
+  })}
+  <circle r="5" fill="hsl(${(study.hue + 70) % 360} 95% 55%)"><animateMotion dur="5s" repeatCount="indefinite" path="M60 37 H740"/></circle>
+</svg>
+<ol class="case__flow">${list(study.flow, step => `<li>${step}</li>`)}</ol>`;
 
-      <h3 class="sub">${c.groupsTitle}</h3>
-      <div class="groups">
-        ${list(c.groups, g => `<div><h4>${g.title}</h4><p>${g.text}</p></div>`)}
-      </div>
-
-      <h3 class="sub">${c.archTitle}</h3>
-      <dl class="arch" id="arch">
-        ${list(c.arch, a => `<div class="arch__item"><dt><button type="button">${a.name}</button></dt><dd>${a.text}</dd></div>`)}
-      </dl>
-      <p class="arch__note" id="archNote" aria-live="polite"></p>
-
-      <h3 class="sub">${c.hardTitle}</h3>
-      <ul class="hard">
-        ${list(c.hard, t => `<li>${t}</li>`)}
-      </ul>
-
-      <div class="case__links">
-        ${extLink(p.url, c.liveButton, 'btn btn--solid ext')}
-        <button class="btn" type="button" data-open="${n}">${c.listButton}</button>
-      </div>
+const studyPanel = (study, i) => `
+<article class="case__panel${i === 0 ? ' is-on' : ''}" id="case-${attr(study.id)}" role="tabpanel" aria-labelledby="case-tab-${attr(study.id)}" data-hue="${study.hue}" style="--hue:${study.hue}">
+  <header class="case__head">
+    <span class="case__badge" aria-hidden="true">${study.initials}</span>
+    <div>
+      <p class="case__kind">${String(i + 1).padStart(2, '0')} · ${study.kind} · ${study.status}</p>
+      <h3 class="case__name">${study.name}</h3>
+      <p class="case__tag">${study.tagline}</p>
     </div>
+  </header>
+
+  <h4 class="sub">The problem</h4>
+  <p class="case__problem">${study.problem}</p>
+
+  <h4 class="sub">What was built</h4>
+  <div class="groups">
+    ${list(study.built, g => `<div><h5>${g.title}</h5><p>${g.text}</p></div>`)}
+  </div>
+
+  <h4 class="sub">How it flows</h4>
+  ${flowSvg(study)}
+
+  <h4 class="sub">Conflicts and how they were resolved</h4>
+  <ul class="hard">
+    ${list(study.conflicts, c => `<li><b>${c.title}.</b> ${c.text}</li>`)}
+  </ul>
+
+  <h4 class="sub">Architecture</h4>
+  <dl class="arch">
+    ${list(study.arch, a => `<div class="arch__item"><dt><button type="button">${a.name}</button></dt><dd>${a.text}</dd></div>`)}
+  </dl>
+  <p class="arch__note" aria-live="polite"></p>
+
+  <h4 class="sub">Outcome</h4>
+  <p class="case__outcome">${study.outcome}</p>
+
+  <div class="case__links">
+    <ul class="chips" aria-label="Stack">${list(study.stack, t => `<li>${t}</li>`)}</ul>
+    ${study.url ? extLink(study.url, `Open ${shortUrl(study.url)}`, 'btn btn--solid ext') : ''}
+  </div>
+</article>`;
+
+export const caseStudy = ({ caseStudy: c }) => `
+<section class="sec case" id="case" data-chapter="3" aria-labelledby="case-h">
+  <h2 class="sec__title sec__title--sm split" id="case-h">${c.title}</h2>
+  <div class="case__wrap plate">
+    <p class="lede">${c.lede}</p>
+    <img class="case__hero" src="${attr(c.image)}" alt="${attr(c.imageAlt)}" loading="lazy">
+    <div class="case__tabs" role="tablist" aria-label="Choose a case study">
+      ${list(c.studies, (study, i) => `<button class="case__tab${i === 0 ? ' is-on' : ''}" type="button" role="tab" id="case-tab-${attr(study.id)}" aria-selected="${i === 0}" aria-controls="case-${attr(study.id)}" data-case="${attr(study.id)}" data-hue="${study.hue}" style="--hue:${study.hue}"><span aria-hidden="true">${study.initials}</span>${study.name}</button>`)}
+    </div>
+    ${list(c.studies, studyPanel)}
   </div>
 </section>`;
-};
 
 /* ------------------------------------------------------------ 4 Services */
 export const services = content => {
