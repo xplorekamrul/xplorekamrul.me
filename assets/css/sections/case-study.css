@@ -2,10 +2,6 @@
    A tab list picks the system; the panel carries problem, build, flow,
    conflicts, architecture and outcome. */
 
-.case__wrap {
-  max-width: 62rem;
-}
-
 .case__hero {
   display: block;
   width: 100%;

@@ -169,14 +169,16 @@ const studyPanel = (study, i) => `
 
 export const caseStudy = ({ caseStudy: c }) => `
 <section class="sec case" id="case" data-chapter="3" aria-labelledby="case-h">
-  <h2 class="sec__title sec__title--sm split" id="case-h">${c.title}</h2>
-  <div class="case__wrap plate">
-    <p class="lede">${c.lede}</p>
-    <img class="case__hero" src="${attr(c.image)}" alt="${attr(c.imageAlt)}" loading="lazy">
-    <div class="case__tabs" role="tablist" aria-label="Choose a case study">
-      ${list(c.studies, (study, i) => `<button class="case__tab${i === 0 ? ' is-on' : ''}" type="button" role="tab" id="case-tab-${attr(study.id)}" aria-selected="${i === 0}" aria-controls="case-${attr(study.id)}" data-case="${attr(study.id)}" data-hue="${study.hue}" style="--hue:${study.hue}"><span aria-hidden="true">${study.initials}</span>${study.name}</button>`)}
+  <div class="col col--r">
+    <h2 class="sec__title sec__title--sm split" id="case-h">${c.title}</h2>
+    <div class="plate">
+      <p class="lede">${c.lede}</p>
+      <img class="case__hero" src="${attr(c.image)}" alt="${attr(c.imageAlt)}" loading="lazy">
+      <div class="case__tabs" role="tablist" aria-label="Choose a case study">
+        ${list(c.studies, (study, i) => `<button class="case__tab${i === 0 ? ' is-on' : ''}" type="button" role="tab" id="case-tab-${attr(study.id)}" aria-selected="${i === 0}" aria-controls="case-${attr(study.id)}" data-case="${attr(study.id)}" data-hue="${study.hue}" style="--hue:${study.hue}"><span aria-hidden="true">${study.initials}</span>${study.name}</button>`)}
+      </div>
+      ${list(c.studies, studyPanel)}
     </div>
-    ${list(c.studies, studyPanel)}
   </div>
 </section>`;
 
